@@ -9,7 +9,7 @@ DOMAIN-SUFFIX,e.qq.com
 DOMAIN-SUFFIX,gdt.qq.com
 DOMAIN-SUFFIX,adkwai.com
 DOMAIN-SUFFIX,kuaishou.com
-KEYWORD,toutiao
+DOMAIN-KEYWORD,toutiao
 
 DOMAIN-SUFFIX,webrtc.org
 DOMAIN-SUFFIX,webrtc.net
@@ -387,4 +387,4 @@ DOMAIN-SUFFIX,mistat.rus.xiaomi.com.ksyna.net
 DOMAIN-SUFFIX,devicelog.samsungcloudsolution.net
 DOMAIN-SUFFIX,bugreport.xiaomi.net
 DOMAIN-SUFFIX,nsp-logservice-hiview-p01-drru.obs.ru-northwest-2.myhuaweicloud.ru
-DOMAIN-SUFFIX,static.ptqy.gitv.tv/
+DOMAIN-SUFFIX,static.ptqy.gitv.tv
