@@ -84,7 +84,7 @@ dns:
 #    - "*.msftconnecttest.com"
   fake-ip-filter-mode: blacklist
   fake-ip-filter:
-    - "rule-set:private_domain,mi_direct,ChinaMedia"
+    - "rule-set:private_domain,mi_direct,ChinaMedia,ims_us"
     - ".telegram.org"
     - ".t.me"
     - ".tlgrm.app"
@@ -102,8 +102,10 @@ dns:
       - 1.1.1.1
       - 8.8.8.8
   proxy-server-nameserver:
-      - "https://dns.cloudflare.com/dns-query"
-      - "https://dns.google/dns-query"
+      - "223.5.5.5"
+      - "119.29.29.29"
+#      - "https://dns.cloudflare.com/dns-query"
+#      - "https://dns.google/dns-query"
   nameserver:
       - "https://dns.cloudflare.com/dns-query"
       - "https://dns.google/dns-query"
@@ -126,26 +128,26 @@ pr3: &pr3 {type: select, proxies: [🇺🇸 美国测速, 🚀 手动指定]}
 proxy-groups:
   - {name: 🚀 节点选择, type: select, proxies: [♻️ 自动测速, 🚀 手动指定, 🇺🇸 美国测速, 🇭🇰 香港测速, ♻️ 非港测速, 🔯 非港故转, 🔮 非港散列, 🔮 非港轮询]}
   - {name: ♻️ 自动测速, type: url-test, include-all: true, tolerance: 30, interval: 300, filter: "^(?!.*([0-9]{3,}|关注|加入|提供|网站|频道|地址|剩余|套餐|过期|时间|有效|无效|失效|最新|维护|分享|订阅|其它|临时|未识别|Tg|TG|群|俄罗斯|伊朗|中国|🇨🇳|CN|:|IPV6|CFnat)).*$"}
-  - {name: 🚀 手动指定, type: select, include-all: true, tolerance: 30, interval: 300, filter: "^(?!.*([0-9]{4,}|关注|加入|网站|频道|地址|剩余|套餐|过期|时间|有效|无效|失效|最新|维护|中国|:|CFnat)).*$"}
-  - {name: 💬 Tiktok,!!merge <<: *pr2}
-  - {name: 💬 AI,!!merge <<: *pr2}
-  - {name: 💬 IMS_US,!!merge <<: *pr3}
-  - {name: GLOBAL,!!merge <<: *pr}
+  - {name: 🚀 手动指定, type: select, include-all: true, filter: "^(?!.*([0-9]{4,}|关注|加入|网站|频道|地址|剩余|套餐|过期|时间|有效|无效|失效|最新|维护|中国|:|CFnat)).*$"}
+  - {name: 💬 Tiktok, !!merge <<: *pr2}
+  - {name: 💬 AI, !!merge <<: *pr2}
+  - {name: 💬 IMS_US, !!merge <<: *pr3}
+  - {name: GLOBAL, !!merge <<: *pr}
   - {name: 🇺🇸 美国测速, type: url-test, include-all: true, tolerance: 30, interval: 300, filter: "^(?!.*([0-9]{3,}|关注|加入|提供|网站|频道|地址|剩余|套餐|过期|时间|有效|无效|失效|最新|维护|分享|订阅|其它|临时|未识别|Tg|TG|群|俄罗斯|伊朗|中国|🇨🇳|CN|:|IPV6|CFnat|随机|优选)).*(🇺🇸|US|美国).*$"}
   - {name: 🇭🇰 香港测速, type: url-test, include-all: true, tolerance: 30, interval: 300, filter: "^(?!.*([0-9]{3,}|关注|加入|提供|网站|频道|地址|剩余|套餐|过期|时间|有效|无效|失效|最新|维护|分享|订阅|其它|临时|未识别|Tg|TG|群|俄罗斯|伊朗|中国|🇨🇳|CN|:|IPV6|CFnat|随机|优选)).*(🇭🇰|HK|香港).*$"}
   - {name: ♻️ 非港测速, type: url-test, include-all: true, tolerance: 30, interval: 300, filter: "^(?!.*([0-9]{3,}|关注|加入|提供|网站|频道|地址|剩余|套餐|过期|时间|有效|无效|失效|最新|维护|分享|订阅|其它|临时|未识别|Tg|TG|群|俄罗斯|伊朗|中国|🇨🇳|CN|CMCC|:|IPV6|CFnat|随机|优选|🇭🇰|HK|香港|cme2|front)).*$"}
-  - {name: 🔯 非港故转, type: fallback, include-all: true, tolerance: 30, interval: 180, filter: "^(?!.*([0-9]{3,}|关注|加入|提供|网站|频道|地址|剩余|套餐|过期|时间|有效|无效|失效|最新|维护|分享|订阅|其它|临时|未识别|Tg|TG|群|俄罗斯|伊朗|中国|🇨🇳|CN|CMCC|:|IPV6|CFnat随机|优选|🇭🇰|HK|香港)).*$"}
+  - {name: 🔯 非港故转, type: fallback, include-all: true, tolerance: 30, interval: 180, filter: "^(?!.*([0-9]{3,}|关注|加入|提供|网站|频道|地址|剩余|套餐|过期|时间|有效|无效|失效|最新|维护|分享|订阅|其它|临时|未识别|Tg|TG|群|俄罗斯|伊朗|中国|🇨🇳|CN|CMCC|:|IPV6|CFnat|随机|优选|🇭🇰|HK|香港)).*$"}
   - {name: 🔮 非港散列, type: load-balance, strategy: sticky-sessions, include-all: true, tolerance: 30, interval: 180, filter: "^(?!.*([0-9]{3,}|关注|加入|提供|网站|频道|地址|剩余|套餐|过期|时间|有效|无效|失效|最新|维护|分享|订阅|其它|临时|未识别|Tg|TG|群|俄罗斯|伊朗|中国|🇨🇳|CN|CMCC|:|IPV6|CFnat|随机|优选|🇭🇰|HK|香港)).*$"}
   - {name: 🔮 非港轮询, type: load-balance, strategy: round-robin, include-all: true, tolerance: 30, interval: 180, filter: "^(?!.*([0-9]{3,}|关注|加入|提供|网站|频道|地址|剩余|套餐|过期|时间|有效|无效|失效|最新|维护|分享|订阅|其它|临时|未识别|Tg|TG|群|俄罗斯|伊朗|中国|🇨🇳|CN|CMCC|:|IPV6|CFnat|随机|优选|🇭🇰|HK|香港)).*$"}
 
 rules:
   - RULE-SET, private_domain, DIRECT
   - RULE-SET, mi_reject, REJECT
-  - RULE-SET, mi_proxy, 🚀 节点选择
-  - RULE-SET, mi_direct, DIRECT
   - RULE-SET, tiktok, 💬 Tiktok
   - RULE-SET, gemini, 💬 AI
   - RULE-SET, ims_us, 💬 IMS_US
+  - RULE-SET, mi_proxy, 🚀 节点选择
+  - RULE-SET, mi_direct, DIRECT
   - RULE-SET, ChinaMedia, DIRECT
   - RULE-SET, geolocation-!cn, 🚀 节点选择
   - MATCH, GLOBAL
